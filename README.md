@@ -5,7 +5,8 @@ An Omarchy bar widget for NZXT Kraken Z (Z53, Z63, Z73) and Kraken 2023 Elite co
 
 - Fan icon in the bar. Click it for live liquid, CPU and GPU temperatures and fan speeds.
 - Cooling profiles: Silent, Auto, Performance.
-- Change the image or GIF on the cooler's display, or go back to the temperature readout.
+- Switch the LCD between the liquid temperature readout and a custom image or GIF,
+  subject to [Kraken 2023 Elite firmware limits](#kraken-2023-elite-lcd-firmware).
 - Saved settings are reapplied at login and after resume.
 
 ## Install
@@ -92,3 +93,17 @@ bin/krakenctl restore
 - Fan and pump percentages are of rated top speed: 2800 rpm for the pump and 2000 rpm for
   the fan. The cooler can't report its fan type, so with a Z63, a Kraken 2023 Elite or non-stock fans,
   change `FAN_MAX_RPM` in `bin/krakenctl`.
+
+## Kraken 2023 Elite LCD firmware
+
+On Kraken 2023 Elite units with firmware 2.x, GIF uploads are unsupported by
+liquidctl. Static images may also fail to upload or revert to the default screen.
+Liquidctl 1.16.0 uses the legacy static-image upload protocol for the Elite
+(USB ID `1e71:300c`). Its firmware 2.x static-image upload path is limited to the
+standard Kraken 2023 (`1e71:300e`). See the
+[liquidctl LCD guide](https://github.com/liquidctl/liquidctl/blob/main/docs/kraken-x3-z3-guide.md#the-lcd-screen-only-z-2023-2024-models),
+[1.16.0 driver](https://github.com/liquidctl/liquidctl/blob/v1.16.0/liquidctl/driver/kraken3.py),
+and [upstream firmware issue](https://github.com/liquidctl/liquidctl/issues/631).
+
+Use `bin/krakenctl screen liquid` to switch back to the cooler's built-in liquid
+temperature display and save that mode for login and resume.
